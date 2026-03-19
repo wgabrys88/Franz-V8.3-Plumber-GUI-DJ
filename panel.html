@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="color-scheme" content="dark only"/>
+<title>Franz AI Plumber - PCB Debug Panel</title>
+<link rel="stylesheet" href="/panel.css"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="main-layout">
+  <div id="canvas-viewport">
+    <div id="chip-layer">
+      <svg id="arrows"></svg>
+    </div>
+  </div>
+  <div id="divider"></div>
+  <div id="trace">
+    <div id="trace-head">
+      <span class="dot" id="cdot"></span>
+      <span>TRACE</span>
+      <span style="flex:1"></span>
+      <span id="entry-count" style="font-size:8px;color:var(--muted)">0 entries</span>
+      <label class="tbtn" id="btn-load" style="margin-left:4px">LOAD<input type="file" webkitdirectory style="display:none" id="file-input"/></label>
+      <select id="run-picker" class="tbtn" style="display:none"></select>
+      <button class="tbtn" id="btn-dump">DUMP</button>
+    </div>
+    <div id="replay-bar">
+      <button class="tbtn" id="btn-prev">&lt;</button>
+      <button class="tbtn" id="btn-play">&gt;</button>
+      <button class="tbtn" id="btn-next">&gt;</button>
+      <input type="range" id="scrubber" min="0" max="0" value="0"/>
+      <button class="tbtn" id="btn-slower">-</button>
+      <span class="speed-label" id="speed-label">1x</span>
+      <button class="tbtn" id="btn-faster">+</button>
+    </div>
+    <div id="trace-body"></div>
+  </div>
+</div>
+<div id="img-overlay"><img id="img-overlay-img" alt=""/></div>
+<script src="/panel.js"></script>
+</body>
+</html>
